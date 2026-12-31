@@ -1,5 +1,37 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
+<script>
+/* แก้ iPad/iPhone ไม่มีเสียง (ทำงานเฉพาะอุปกรณ์ iOS) */
+(function(){
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!ios) return;
+  var list=[], quiet=null, C=window.AudioContext||window.webkitAudioContext;
+  if(C){
+    var W=class extends C{ constructor(){ super(...arguments); var c=this; list.push(c); c.addEventListener('statechange',function(){ if(c.state==='running') c.ran=true; }); } };
+    window.AudioContext=window.webkitAudioContext=W;
+  }
+  function session(){
+    try{
+      if(navigator.audioSession){ navigator.audioSession.type='playback'; return; }
+      if(!quiet){
+        var n=4000, b=new Uint8Array(44+n), v=new DataView(b.buffer), w=function(o,t){ for(var i=0;i<t.length;i++) b[o+i]=t.charCodeAt(i); };
+        w(0,'RIFF'); v.setUint32(4,36+n,true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+        v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40,n,true); b.fill(128,44);
+        quiet=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));
+        quiet.loop=true; quiet.setAttribute('playsinline','');
+      }
+      if(quiet.paused){ var p=quiet.play(); if(p) p.catch(function(){}); }
+    }catch(e){}
+  }
+  function unlock(){
+    session();
+    list.forEach(function(c){ if(c.state==='running') c.ran=true; if(c.state==='interrupted'||(c.state==='suspended'&&!c.ran)) c.resume(); });
+  }
+  session();
+  ['touchend','click'].forEach(function(t){ document.addEventListener(t,unlock,true); });
+  document.addEventListener('visibilitychange',function(){ if(quiet){ if(document.hidden) quiet.pause(); else session(); } });
+})();
+</script>
 <title>ลำนำเห่เรือ</title>
 <meta name="claude:search" content="เกมจังหวะล่องเรือ 3 มิติจากกาพย์เห่เรือ ตอนชมเรือกระบวน ผู้เล่นแตะพายตามจังหวะวรรคแล้วตอบภารกิจจากตัวบท ตอนอื่นร้อยมาลัยคำสัมผัส ส่องนกถ่ายภาพ และลอยโคมเรียงวรรค มีดนตรีบรรเลงคลอ เล่นคนเดียวหรือแข่ง 2 ถึง 4 กลุ่มบนจอเดียว ฉากแม่น้ำสะท้อนเงายามเช้าถึงค่ำ เรือโขนสีทอง วัดและเรือนไทยริมฝั่ง มีหน้าแอดมินแก้คำถาม A Thai literature rhythm game about royal barge verse, for one player or classroom teams.">
 <meta property="og:type" content="website"><meta property="og:title" content="ลำนำเห่เรือ : ล่องเรือชมกาพย์เจ้าฟ้ากุ้ง"><meta property="og:description" content="เกมกาพย์เห่เรือ ม.6 ชมเรือ ชมปลา ชมไม้ ชมนก และเห่ครวญ โดยครูจอย"><meta property="og:url" content="https://arjareechoo07-prog.github.io/he-ruea/"><meta property="og:image" content="https://arjareechoo07-prog.github.io/he-ruea/cover-hong.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
