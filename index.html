@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<script>
+<script src="thai-text-fix.js?v=2"></script><script>
 /* Safari บนไอแพดและไอโฟนบางรุ่นไม่สนใจ textAlign ของข้อความไทยบน canvas จึงคำนวณตำแหน่งเอง */
 (()=>{const P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(!P||P.thFix)return;P.thFix=1;
  ['fillText','strokeText'].forEach(n=>{const o=P[n];P[n]=function(t,x,y,m){const a=this.textAlign,k=a==='center'?.5:a==='right'||a==='end'?1:0;t=String(t);
