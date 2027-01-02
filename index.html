@@ -1,5 +1,13 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
+<script>
+/* Safari บนไอแพดและไอโฟนบางรุ่นไม่สนใจ textAlign ของข้อความไทยบน canvas จึงคำนวณตำแหน่งเอง */
+(()=>{const P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(!P||P.thFix)return;P.thFix=1;
+ ['fillText','strokeText'].forEach(n=>{const o=P[n];P[n]=function(t,x,y,m){const a=this.textAlign,k=a==='center'?.5:a==='right'||a==='end'?1:0;t=String(t);
+  if(!k||!/[^\x00-\x7f]/.test(t))return o.apply(this,arguments);
+  let w=this.measureText(t).width;const mx=m!==undefined;if(mx)w=Math.min(w,m);this.textAlign='left';if(mx)o.call(this,t,x-w*k,y,m);else o.call(this,t,x-w*k,y);this.textAlign=a;};});})();
+</script>
+
 <title>ลำนำเห่เรือ</title>
 <meta name="claude:search" content="เกมจังหวะล่องเรือ 3 มิติจากกาพย์เห่เรือ ตอนชมเรือกระบวน ผู้เล่นแตะพายตามจังหวะวรรคแล้วตอบภารกิจจากตัวบท ตอนอื่นร้อยมาลัยคำสัมผัส ส่องนกถ่ายภาพ และลอยโคมเรียงวรรค มีดนตรีบรรเลงคลอ เล่นคนเดียวหรือแข่ง 2 ถึง 4 กลุ่มบนจอเดียว ฉากแม่น้ำสะท้อนเงายามเช้าถึงค่ำ เรือโขนสีทอง วัดและเรือนไทยริมฝั่ง มีหน้าแอดมินแก้คำถาม A Thai literature rhythm game about royal barge verse, for one player or classroom teams.">
 <meta property="og:type" content="website"><meta property="og:title" content="ลำนำเห่เรือ : ล่องเรือชมกาพย์เจ้าฟ้ากุ้ง"><meta property="og:description" content="เกมกาพย์เห่เรือ ม.6 ชมเรือ ชมปลา ชมไม้ ชมนก และเห่ครวญ โดยครูจอย"><meta property="og:url" content="https://arjareechoo07-prog.github.io/he-ruea/"><meta property="og:image" content="https://arjareechoo07-prog.github.io/he-ruea/cover-hong.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
